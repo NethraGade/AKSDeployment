@@ -20,6 +20,13 @@ stages:
       - job: PushToAks
         steps:
           - checkout: self
+
+          - script: |
+              echo "Current directory:"
+              pwd
+              echo "Files in repo:"
+              ls -l
+            displayName: "Debug: List files"
         
           - task: Kubernetes@1
             inputs:
