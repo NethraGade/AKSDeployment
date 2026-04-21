@@ -1,0 +1,15 @@
+apiVersion: apps/V1
+kind: Service
+metadata: 
+  name: cloudops-website
+
+spec: 
+  type: LoadBalancer
+  selector: 
+    app: cloudops-website
+    
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+    
