@@ -1,24 +1,25 @@
-apiVersion: app/V1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: clouops-website
+  name: cloudops-website
   labels:
     app: cloudops-website
+
 spec:
   replicas: 2
 
-  selectors: 
-    matchlabels: 
+  selector:
+    matchLabels:
       app: cloudops-website
 
-template:
-  metadata: 
-    labels:
-      app: cloudops-website
-  spec:
-    containers: 
-    - name: cloudops-website
-      image: cloudopsacrdemo.azurecr.io/dockerdeployment:41
-      ports:
-      - containerPort: 80
-  
+  template:
+    metadata:
+      labels:
+        app: cloudops-website
+
+    spec:
+      containers:
+      - name: cloudops-website
+        image: cloudopsacrdemo.azurecr.io/dockerdeployment:41
+        ports:
+        - containerPort: 80
