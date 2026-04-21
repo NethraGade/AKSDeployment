@@ -7,7 +7,7 @@ trigger:
 - none
 
 pool:
-  name: cloudops-aks-pool
+  name: 'Aks pool'
 variables:
   imageName: 'dockerdeployment:41'
   acrLoginServer: 'cloudopsacrdemo.azurecr.io'
